@@ -2,6 +2,7 @@ package com.cajero.ui.panel;
 
 import com.cajero.controller.RetiroController;
 import com.cajero.model.Cuenta;
+import com.cajero.ui.component.Fuente;
 import com.cajero.ui.component.PanelAnimator;
 import com.cajero.ui.MainFrame;
 import javax.swing.*;
@@ -23,7 +24,6 @@ public class RetiroPanel extends JPanel {
         this.retiroController = retiroController;
         this.animator = new PanelAnimator(this, 500);
         setLayout(null);
-        setBackground(Color.WHITE);
     }
 
     public void setCuenta(Cuenta cuenta) {
@@ -35,13 +35,13 @@ public class RetiroPanel extends JPanel {
 
     private void inicializarComponentes() {
         JLabel lblTitulo = new JLabel("RETIRO DE DINERO");
-        lblTitulo.setFont(new Font("Times New Roman", Font.BOLD, 24));
+        lblTitulo.setFont(Fuente.bold(24));
         lblTitulo.setForeground(new Color(0, 153, 153));
         lblTitulo.setBounds(50, 20, 400, 30);
         add(lblTitulo);
 
         lblSaldo = new JLabel("Saldo disponible: $" + retiroController.getSaldoDisponible(cuenta));
-        lblSaldo.setFont(new Font("Times New Roman", Font.PLAIN, 16));
+        lblSaldo.setFont(Fuente.plain(16));
         lblSaldo.setForeground(Color.GRAY);
         lblSaldo.setBounds(50, 60, 300, 20);
         add(lblSaldo);
@@ -52,11 +52,8 @@ public class RetiroPanel extends JPanel {
 
         for (int i = 0; i < 4; i++) {
             JButton btn = new JButton("$" + String.format("%.0f", montos[i]));
-            btn.setFont(new Font("Times New Roman", Font.BOLD, 16));
+            btn.setFont(Fuente.bold(16));
             btn.setBounds(cols[i % 2], filas[i / 2], 200, 50);
-            btn.setBackground(new Color(0, 153, 153));
-            btn.setForeground(Color.WHITE);
-            btn.setFocusPainted(false);
             btn.setCursor(new Cursor(Cursor.HAND_CURSOR));
             final Double monto = montos[i];
             btn.addActionListener(new ActionListener() {
@@ -69,11 +66,8 @@ public class RetiroPanel extends JPanel {
         }
 
         JButton btnOtro = new JButton("OTRO MONTO");
-        btnOtro.setFont(new Font("Times New Roman", Font.BOLD, 14));
+        btnOtro.setFont(Fuente.bold(14));
         btnOtro.setBounds(160, 260, 200, 40);
-        btnOtro.setBackground(new Color(0, 153, 153));
-        btnOtro.setForeground(Color.WHITE);
-        btnOtro.setFocusPainted(false);
         btnOtro.setCursor(new Cursor(Cursor.HAND_CURSOR));
         btnOtro.addActionListener(new ActionListener() {
             @Override
@@ -94,7 +88,7 @@ public class RetiroPanel extends JPanel {
         add(btnOtro);
 
         JButton btnVolver = new JButton("VOLVER AL MENÚ");
-        btnVolver.setFont(new Font("Times New Roman", Font.BOLD, 14));
+        btnVolver.setFont(Fuente.bold(14));
         btnVolver.setBounds(200, 380, 180, 35);
         btnVolver.setCursor(new Cursor(Cursor.HAND_CURSOR));
         btnVolver.addActionListener(new ActionListener() {
@@ -106,7 +100,7 @@ public class RetiroPanel extends JPanel {
         add(btnVolver);
 
         lblMensaje = new JLabel("");
-        lblMensaje.setFont(new Font("Times New Roman", Font.PLAIN, 14));
+        lblMensaje.setFont(Fuente.plain(14));
         lblMensaje.setForeground(Color.RED);
         lblMensaje.setBounds(50, 330, 400, 25);
         lblMensaje.setHorizontalAlignment(SwingConstants.CENTER);
@@ -139,10 +133,5 @@ public class RetiroPanel extends JPanel {
                 marcoPrincipal.mostrarPanel("menu", true);
             }
         });
-    }
-
-    @Override
-    protected void paintComponent(Graphics g) {
-        super.paintComponent(g);
     }
 }

@@ -2,6 +2,7 @@ package com.cajero.ui.panel;
 
 import com.cajero.controller.LoginController;
 import com.cajero.model.Cuenta;
+import com.cajero.ui.component.Fuente;
 import com.cajero.ui.component.PanelAnimator;
 import com.cajero.ui.MainFrame;
 import javax.swing.*;
@@ -29,39 +30,39 @@ public class LoginPanel extends JPanel {
 
     private void inicializarComponentes() {
         JLabel lblTitulo = new JLabel("CAJERO AUTOMÁTICO");
-        lblTitulo.setFont(new Font("Times New Roman", Font.BOLD, 28));
+        lblTitulo.setFont(Fuente.bold(28));
         lblTitulo.setForeground(Color.WHITE);
         lblTitulo.setBounds(160, 60, 320, 40);
         lblTitulo.setHorizontalAlignment(SwingConstants.CENTER);
         add(lblTitulo);
 
         JLabel lblSubtitulo = new JLabel("Ingrese su PIN para acceder");
-        lblSubtitulo.setFont(new Font("Times New Roman", Font.PLAIN, 16));
+        lblSubtitulo.setFont(Fuente.plain(16));
         lblSubtitulo.setForeground(new Color(230, 255, 255));
         lblSubtitulo.setBounds(200, 110, 240, 25);
         lblSubtitulo.setHorizontalAlignment(SwingConstants.CENTER);
         add(lblSubtitulo);
 
         JLabel lblPin = new JLabel("PIN:");
-        lblPin.setFont(new Font("Times New Roman", Font.BOLD, 18));
+        lblPin.setFont(Fuente.bold(18));
         lblPin.setForeground(Color.WHITE);
         lblPin.setBounds(200, 170, 60, 30);
         add(lblPin);
 
         txtPin = new JPasswordField();
-        txtPin.setFont(new Font("Times New Roman", Font.PLAIN, 18));
+        txtPin.setFont(Fuente.plain(18));
         txtPin.setBounds(260, 170, 180, 30);
         txtPin.setHorizontalAlignment(JTextField.CENTER);
         add(txtPin);
 
         btnIngresar = new JButton("INGRESAR");
-        btnIngresar.setFont(new Font("Times New Roman", Font.BOLD, 16));
+        btnIngresar.setFont(Fuente.bold(16));
         btnIngresar.setBounds(240, 230, 160, 40);
         btnIngresar.setCursor(new Cursor(Cursor.HAND_CURSOR));
         add(btnIngresar);
 
         lblMensaje = new JLabel("");
-        lblMensaje.setFont(new Font("Times New Roman", Font.PLAIN, 14));
+        lblMensaje.setFont(Fuente.plain(14));
         lblMensaje.setForeground(new Color(255, 200, 200));
         lblMensaje.setBounds(150, 290, 340, 25);
         lblMensaje.setHorizontalAlignment(SwingConstants.CENTER);

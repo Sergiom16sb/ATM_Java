@@ -1,6 +1,7 @@
 package com.cajero.ui.panel;
 
 import com.cajero.controller.MenuController;
+import com.cajero.ui.component.Fuente;
 import com.cajero.ui.component.PanelAnimator;
 import com.cajero.ui.MainFrame;
 import javax.swing.*;
@@ -22,25 +23,24 @@ public class MenuPanel extends JPanel {
         this.menuController = menuController;
         this.animator = new PanelAnimator(this, 500);
         setLayout(null);
-        setBackground(Color.WHITE);
         inicializarComponentes();
     }
 
     private void inicializarComponentes() {
         lblBienvenida = new JLabel("Bienvenido");
-        lblBienvenida.setFont(new Font("Times New Roman", Font.BOLD, 22));
+        lblBienvenida.setFont(Fuente.bold(22));
         lblBienvenida.setForeground(new Color(0, 153, 153));
         lblBienvenida.setBounds(30, 20, 400, 30);
         add(lblBienvenida);
 
         lblTarjeta = new JLabel("");
-        lblTarjeta.setFont(new Font("Times New Roman", Font.PLAIN, 14));
+        lblTarjeta.setFont(Fuente.plain(14));
         lblTarjeta.setForeground(Color.GRAY);
         lblTarjeta.setBounds(30, 55, 300, 20);
         add(lblTarjeta);
 
         lblSaldo = new JLabel("");
-        lblSaldo.setFont(new Font("Times New Roman", Font.BOLD, 18));
+        lblSaldo.setFont(Fuente.bold(18));
         lblSaldo.setForeground(new Color(0, 153, 153));
         lblSaldo.setBounds(30, 85, 400, 25);
         add(lblSaldo);
@@ -52,11 +52,9 @@ public class MenuPanel extends JPanel {
 
         for (int i = 0; i < 6; i++) {
             botones[i] = new JButton(etiquetas[i]);
-            botones[i].setFont(new Font("Times New Roman", Font.BOLD, 14));
+            botones[i].setFont(Fuente.bold(14));
             botones[i].setBounds(cols[i % 2], filas[i / 2], 260, 50);
             botones[i].setCursor(new Cursor(Cursor.HAND_CURSOR));
-            botones[i].setBackground(new Color(0, 153, 153));
-            botones[i].setForeground(Color.WHITE);
             botones[i].setFocusPainted(false);
             final int index = i;
             botones[i].addActionListener(new ActionListener() {
@@ -101,10 +99,5 @@ public class MenuPanel extends JPanel {
         lblBienvenida.setText("Bienvenido, " + menuController.getTitular());
         lblTarjeta.setText("Tarjeta: " + menuController.getTarjetaOculta());
         lblSaldo.setText("Saldo disponible: " + menuController.getSaldoFormateado());
-    }
-
-    @Override
-    protected void paintComponent(Graphics g) {
-        super.paintComponent(g);
     }
 }

@@ -2,6 +2,7 @@ package com.cajero.ui.panel;
 
 import com.cajero.controller.HistorialController;
 import com.cajero.model.Cuenta;
+import com.cajero.ui.component.Fuente;
 import com.cajero.ui.component.PanelAnimator;
 import com.cajero.ui.MainFrame;
 import javax.swing.*;
@@ -21,7 +22,6 @@ public class HistorialPanel extends JPanel {
         this.historialController = historialController;
         this.animator = new PanelAnimator(this, 500);
         setLayout(null);
-        setBackground(Color.WHITE);
     }
 
     public void setCuenta(Cuenta cuenta) {
@@ -33,13 +33,13 @@ public class HistorialPanel extends JPanel {
 
     private void inicializarComponentes() {
         JLabel lblTitulo = new JLabel("HISTORIAL DE OPERACIONES");
-        lblTitulo.setFont(new Font("Times New Roman", Font.BOLD, 22));
+        lblTitulo.setFont(Fuente.bold(22));
         lblTitulo.setForeground(new Color(0, 153, 153));
         lblTitulo.setBounds(50, 20, 400, 30);
         add(lblTitulo);
 
         JTextArea areaHistorial = new JTextArea(historialController.obtenerHistorial(cuenta.getId()));
-        areaHistorial.setFont(new Font("Monospaced", Font.PLAIN, 12));
+        areaHistorial.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 12));
         areaHistorial.setEditable(false);
         areaHistorial.setBackground(new Color(245, 245, 245));
         areaHistorial.setMargin(new Insets(10, 10, 10, 10));
@@ -49,7 +49,7 @@ public class HistorialPanel extends JPanel {
         add(scrollPane);
 
         JButton btnVolver = new JButton("VOLVER AL MENÚ");
-        btnVolver.setFont(new Font("Times New Roman", Font.BOLD, 14));
+        btnVolver.setFont(Fuente.bold(14));
         btnVolver.setBounds(200, 380, 180, 35);
         btnVolver.setCursor(new Cursor(Cursor.HAND_CURSOR));
         btnVolver.addActionListener(new ActionListener() {
@@ -68,10 +68,5 @@ public class HistorialPanel extends JPanel {
                 marcoPrincipal.mostrarPanel("menu", true);
             }
         });
-    }
-
-    @Override
-    protected void paintComponent(Graphics g) {
-        super.paintComponent(g);
     }
 }
